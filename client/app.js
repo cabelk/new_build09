@@ -19,7 +19,8 @@ function renderScore(data){
   (data.items||[]).forEach(it=>{
     const el = document.createElement('div')
     el.className = 'score-line'
-    el.innerHTML = `<span>${it.name}</span><span>${it.value}</span>`
+    const evidence = it.evidence_url ? `<a href="${it.evidence_url}" target="_blank" rel="noopener">evidence</a>` : ''
+    el.innerHTML = `<span>${it.name}</span><span>${it.value} ${evidence}</span>`
     list.appendChild(el)
   })
   body.appendChild(list)

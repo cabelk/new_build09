@@ -5,6 +5,7 @@
   "scripts": {
     "start": "node server/index.js",
     "build": "echo \"no build\"",
+    "audit:a11y": "node tools/a11y/run-a11y.js",
     "smoke": "node test/run-smoke.js",
     "test": "jest --passWithNoTests",
     "lint": "eslint . --ext .js",
@@ -16,6 +17,8 @@
   ,
   "devDependencies": {
     "eslint": "^8.50.0",
-    "jest": "^29.6.1"
+    "jest": "^29.6.1",
+    "axe-core": "^4.6.3",
+    "jsdom": "^22.1.0"
   }
 }
