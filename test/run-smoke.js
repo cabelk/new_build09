@@ -17,7 +17,7 @@ async function run(){
 
   try{
     const score = await httpGet('/api/score')
-    console.log('GET /api/score OK')
+    console.log('GET /api/score OK', score)
 
     const postBody = JSON.stringify({ test: true, message: 'new_build09 smoke' })
     await httpPost('/api/evidence', postBody)
