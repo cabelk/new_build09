@@ -9,7 +9,9 @@
     "smoke": "node test/run-smoke.js",
     "test": "jest --passWithNoTests",
     "lint": "eslint . --ext .js",
-    "lom:run": "node ../lom/runtime/activation/run-with-activation.js"
+    "lom:run": "node ../lom/runtime/activation/run-with-activation.js",
+    "install:hooks": "node ../lom/runtime/ci/install-git-hook.js",
+    "lom:record-change": "node ../lom/runtime/ci/record-code-change.js"
   },
   "dependencies": {
     "express": "^4.18.2"

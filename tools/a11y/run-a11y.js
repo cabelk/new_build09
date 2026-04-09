@@ -48,7 +48,22 @@ async function run() {
   const score = Math.max(0, Math.round((passes / (passes + violations || 1)) * 100))
 
   console.log(`a11y: violations=${violations} passes=${passes} score=${score}`)
-  process.exit(violations > 0 ? 0 : 0)
+  // append audit run to LOM ledger (if instrument available)
+  try {
+    const crypto = require('crypto')
+    const report = fs.readFileSync(outPath)
+    const hash = crypto.createHash('sha256').update(report).digest('hex')
+    const instrumentPath = path.join(__dirname, '..', '..', 'lom', 'runtime', 'ledger', 'instrument.js')
+    if (fs.existsSync(instrumentPath)) {
+      const ledgerInstrument = require(instrumentPath)
+      const evt = { type: 'a11y_audit', score, violations, passes, report_path: '/reports/a11y.json', report_hash: hash, _ts: new Date().toISOString() }
+      try { ledgerInstrument.appendEvent(evt) } catch (e) { console.warn('ledger append failed', e && e.message) }
+    } else {
+      console.warn('LOM ledger instrument not found; skipping ledger append')
+    }
+  } catch (e) { console.warn('failed to append a11y evidence to ledger', e && e.message) }
+
+  process.exit(0)
 }
 
 run().catch(e=>{ console.error(e); process.exit(3) })

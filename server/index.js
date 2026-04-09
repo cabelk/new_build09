@@ -84,6 +84,10 @@ app.post('/api/evidence', (req, res) => {
   } catch (e) { res.status(500).json({ error: 'append_failed' }) }
 })
 
-app.listen(PORT, () => {
-  console.log(`new_build09 server listening on http://localhost:${PORT}`)
-})
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`new_build09 server listening on http://localhost:${PORT}`)
+  })
+}
+
+module.exports = app
