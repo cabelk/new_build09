@@ -56,3 +56,19 @@ jobs:
       run: |
         npm run audit:a11y
         echo "A11y report written to reports/a11y.json"
+
+    - name: Append a11y evidence to ledger (CI)
+      run: |
+        node -e "const fs=require('fs'),path=require('path'); const rpt=path.join('reports','a11y.json'); if(fs.existsSync(rpt)){ const report=fs.readFileSync(rpt); const crypto=require('crypto'); const hash=crypto.createHash('sha256').update(report).digest('hex'); const instrument=require('./lom/runtime/ledger/instrument.js'); instrument.appendEvent({ action:'a11y_audit', actor:'ci', score_summary: 'a11y', report_path:'/reports/a11y.json', report_hash:hash, _ts:new Date().toISOString() }); console.log('appended a11y evidence') } else { console.warn('a11y report missing') }"
+
+    - name: Verify ledger integrity
+      run: node lom/runtime/ledger/verify-ledger.js
+
+    - name: Validate ledger covers changed files
+      run: node lom/runtime/ci/ci-validate-ledger.js
+
+    - name: Upload ledger artifact for attestation
+      uses: actions/upload-artifact@v4
+      with:
+        name: lom-ledger
+        path: lom/runtime/ledger/ledger.jsonl
