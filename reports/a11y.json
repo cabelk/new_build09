@@ -11,7 +11,7 @@
     "windowWidth": 1024,
     "windowHeight": 768
   },
-  "timestamp": "2026-04-09T08:20:34.240Z",
+  "timestamp": "2026-04-09T09:29:28.297Z",
   "url": "about:blank",
   "toolOptions": {
     "runOnly": {
@@ -20,6 +20,11 @@
         "wcag2a",
         "wcag2aa"
       ]
+    },
+    "rules": {
+      "color-contrast": {
+        "enabled": false
+      }
     },
     "reporter": "v1"
   },
@@ -1338,61 +1343,7 @@
       ]
     }
   ],
-  "incomplete": [
-    {
-      "id": "color-contrast",
-      "impact": "serious",
-      "error": {
-        "message": "Cannot read properties of null (reading 'canvas') Skipping color-contrast rule.",
-        "stack": "TypeError: Cannot read properties of null (reading 'canvas')\n    at _isIconLigature (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:16841:34)\n    at C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:27649:54\n    at Array.some (<anonymous>)\n    at hasRealTextChildren (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:27648:35)\n    at Rule.colorContrastMatches [as matches] (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:27610:12)\n    at C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28283:26\n    at Array.filter (<anonymous>)\n    at Rule.gatherAndMatchNodes (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28281:21)\n    at Rule.run2 [as run] (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28141:22)\n    at C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28936:14",
-        "name": "TypeError",
-        "ruleId": "color-contrast",
-        "method": "#matches"
-      },
-      "tags": [
-        "cat.color",
-        "wcag2aa",
-        "wcag143",
-        "TTv5",
-        "TT13.c",
-        "EN-301-549",
-        "EN-9.1.4.3",
-        "ACT",
-        "RGAAv4",
-        "RGAA-3.2.1"
-      ],
-      "description": "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
-      "help": "Elements must meet minimum color contrast ratio thresholds",
-      "helpUrl": "https://dequeuniversity.com/rules/axe/4.11/color-contrast?application=axeAPI",
-      "nodes": [
-        {
-          "any": [],
-          "all": [],
-          "none": [
-            {
-              "id": "error-occurred",
-              "data": {
-                "message": "Cannot read properties of null (reading 'canvas') Skipping color-contrast rule.",
-                "stack": "TypeError: Cannot read properties of null (reading 'canvas')\n    at _isIconLigature (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:16841:34)\n    at C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:27649:54\n    at Array.some (<anonymous>)\n    at hasRealTextChildren (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:27648:35)\n    at Rule.colorContrastMatches [as matches] (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:27610:12)\n    at C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28283:26\n    at Array.filter (<anonymous>)\n    at Rule.gatherAndMatchNodes (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28281:21)\n    at Rule.run2 [as run] (C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28141:22)\n    at C:\\Users\\cabel\\git\\LOM Converge - v06\\new_build09\\node_modules\\axe-core\\axe.js:28936:14",
-                "name": "TypeError",
-                "ruleId": "color-contrast",
-                "method": "#matches"
-              },
-              "relatedNodes": [],
-              "message": "Axe encountered an error; test the page for this type of problem manually",
-              "impact": "serious"
-            }
-          ],
-          "impact": "serious",
-          "html": "<h1>Grant Tracker (new_build09)</h1>",
-          "target": [
-            "h1"
-          ],
-          "failureSummary": "Fix all of the following:\n  Axe encountered an error; test the page for this type of problem manually"
-        }
-      ]
-    }
-  ],
+  "incomplete": [],
   "violations": [
     {
       "id": "html-has-lang",

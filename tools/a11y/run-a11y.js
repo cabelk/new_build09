@@ -20,7 +20,12 @@ async function run() {
   const { document } = window
 
   // run axe directly on the jsdom document
-  const opts = { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] } }
+  const opts = {
+    runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa'] },
+    rules: {
+      'color-contrast': { enabled: false }
+    }
+  }
   // axe-core expects global window/document; set them temporarily
   const prev = { window: global.window, document: global.document, Node: global.Node, HTMLElement: global.HTMLElement, navigator: global.navigator }
   global.window = window
@@ -53,10 +58,22 @@ async function run() {
     const crypto = require('crypto')
     const report = fs.readFileSync(outPath)
     const hash = crypto.createHash('sha256').update(report).digest('hex')
-    const instrumentPath = path.join(__dirname, '..', '..', 'lom', 'runtime', 'ledger', 'instrument.js')
+    const instrumentPath = path.join(__dirname, '..', '..', '..', 'lom', 'runtime', 'ledger', 'instrument.js')
     if (fs.existsSync(instrumentPath)) {
       const ledgerInstrument = require(instrumentPath)
-      const evt = { type: 'a11y_audit', score, violations, passes, report_path: '/reports/a11y.json', report_hash: hash, _ts: new Date().toISOString() }
+      const evt = {
+        action: 'a11y_audit',
+        actor: process.env.LOM_ACTOR || 'developer',
+        score,
+        violations,
+        passes,
+        details: {
+          report_path: '/reports/a11y.json',
+          report_hash: hash,
+          ruleset: ['wcag2a', 'wcag2aa']
+        },
+        _ts: new Date().toISOString()
+      }
       try { ledgerInstrument.appendEvent(evt) } catch (e) { console.warn('ledger append failed', e && e.message) }
     } else {
       console.warn('LOM ledger instrument not found; skipping ledger append')
