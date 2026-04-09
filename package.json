@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "start": "node server/index.js",
+    "build": "echo \"no build\"",
     "smoke": "node test/run-smoke.js",
     "test": "echo \"no tests yet\" && exit 0",
     "lom:run": "node ../lom/runtime/activation/run-with-activation.js"
