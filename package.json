@@ -1,0 +1,14 @@
+{
+  "name": "new_build09",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node server/index.js",
+    "smoke": "node test/run-smoke.js",
+    "test": "echo \"no tests yet\" && exit 0",
+    "lom:run": "node ../lom/runtime/activation/run-with-activation.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "app": { "score": 72 },
+  "lom": { "score": 60 },
+  "items": [
+    { "name": "Accessibility", "value": "A11Y: 85" },
+    { "name": "Tests", "value": "Coverage: 78%" },
+    { "name": "Security", "value": "SAST: 65" }
+  ]
+}
